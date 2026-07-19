@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content="1;url=/en" />
+    <title>ZS Digitals</title>
+    <script>
+      (() => {
+        const saved = document.cookie.match(/(?:^|;\s*)zs-locale=(en|ar)(?:;|$)/)?.[1];
+        const languages = navigator.languages || [navigator.language || "en"];
+        const locale = saved || (languages.some((language) => language.toLowerCase().startsWith("ar")) ? "ar" : "en");
+
+        if (!saved) {
+          document.cookie = `zs-locale=${locale}; path=/; max-age=31536000; samesite=lax`;
+        }
+
+        window.location.replace(`/${locale}${window.location.search}${window.location.hash}`);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
